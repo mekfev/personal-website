@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects — Feven Mekonenn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Martian+Mono:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f7f4ef;--ink:#18180f;--ink2:#5a5a4a;--ink3:#9a9a88;--ink4:#c8c8b8;--accent:#c84b2f;--serif:'Cormorant',Georgia,serif;--mono:'Martian Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-weight:200;line-height:1.6;min-height:100vh;overflow-x:hidden;}
+
+/*
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,opacity 0.2s;mix-blend-mode:multiply;}
+.cursor.hovering{width:28px;height:28px;opacity:0.3;} */
+
+.ticker-wrap{border-bottom:1px solid var(--ink4);overflow:hidden;white-space:nowrap;padding:0.55rem 0;}
+.ticker-inner{display:inline-flex;animation:ticker 28s linear infinite;}
+.ticker-inner span{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);padding:0 2.5rem;}
+.ticker-inner span.dot{padding:0;color:var(--accent);}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+nav{display:flex;align-items:baseline;justify-content:space-between;padding:1.5rem 2.5rem;border-bottom:1px solid var(--ink4);}
+.nav-name{font-family:var(--serif);font-size:1.15rem;font-weight:300;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-links a.active{color:var(--ink);}
+.page{max-width:720px;margin:0 auto;padding:0 2.5rem;}
+.page-header{padding:4rem 0 2.5rem;border-bottom:1px solid var(--ink4);margin-bottom:3rem;animation:fadeUp 0.6s ease forwards;}
+.page-header h1{font-family:var(--serif);font-size:clamp(2.5rem,6vw,4.5rem);font-weight:300;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1rem;}
+.page-header h1 em{font-style:italic;color:var(--accent);}
+.page-header p{font-size:0.75rem;color:var(--ink3);max-width:400px;line-height:1.8;}
+.section-label{font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:0.85rem;}
+.proj-group{margin-bottom:3.5rem;}
+
+.proj-item{
+  display:grid;grid-template-columns:1fr auto;align-items:start;gap:1rem;
+  padding:1.5rem 0;border-bottom:1px solid var(--ink4);
+  text-decoration:none;color:inherit;
+  transition:padding-left 0.2s;cursor:none;
+  opacity:0;animation:fadeUp 0.5s ease forwards;
+}
+.proj-item:first-child{border-top:1px solid var(--ink4);}
+.proj-item:hover{padding-left:0.75rem;}
+.proj-tag{font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:0.35rem;}
+.proj-name{font-family:var(--serif);font-size:1.2rem;font-weight:300;font-style:italic;color:var(--ink);margin-bottom:0.35rem;transition:color 0.2s;}
+.proj-item:hover .proj-name{color:var(--accent);}
+.proj-desc{font-size:0.72rem;color:var(--ink3);line-height:1.75;max-width:460px;}
+.proj-arrow{font-size:0.85rem;color:var(--ink4);margin-top:0.2rem;transition:transform 0.2s,color 0.2s;}
+.proj-item:hover .proj-arrow{transform:translate(3px,-3px);color:var(--accent);}
+
+.radio-item{padding:1.5rem 0;border-bottom:1px solid var(--ink4);opacity:0;animation:fadeUp 0.5s ease forwards;}
+.radio-item:first-child{border-top:1px solid var(--ink4);}
+.radio-link{display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.85rem;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color 0.2s;cursor:none;}
+.radio-link:hover{color:var(--accent);}
+
+footer{border-top:1px solid var(--ink4);margin-top:4rem;padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer .fname{font-family:var(--serif);font-size:0.9rem;font-style:italic;color:var(--ink3);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--accent);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:580px){html{cursor:auto;}.cursor{display:none;}nav,footer{padding:1.25rem;}.page{padding:0 1.25rem;}}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap"><div class="ticker-inner">
+  <span>Digital infrastructure</span><span class="dot">·</span><span>Crypto &amp; governance</span><span class="dot">·</span><span>Open source</span><span class="dot">·</span><span>Sovereignty</span><span class="dot">·</span><span>Community stewardship</span><span class="dot">·</span><span>Radio &amp; audio</span><span class="dot">·</span><span>Compute &amp; culture</span><span class="dot">·</span><span>Coordination</span><span class="dot">·</span><span>Digital infrastructure</span><span class="dot">·</span><span>Crypto &amp; governance</span><span class="dot">·</span><span>Open source</span><span class="dot">·</span><span>Sovereignty</span><span class="dot">·</span><span>Community stewardship</span><span class="dot">·</span><span>Radio &amp; audio</span><span class="dot">·</span><span>Compute &amp; culture</span><span class="dot">·</span><span>Coordination</span><span class="dot">·</span>
+</div></div>
+<nav>
+  <a href="index.html" class="nav-name">Feven Mekonenn</a>
+  <ul class="nav-links">
+    <li><a href="writing.html">Writing</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+  </ul>
+</nav>
+<main class="page">
+  <header class="page-header">
+    <h1><em>Web experiments,</em><br>tools &amp; radio</h1>
+    <p>Projects exploring digital infrastructure, consumption, and community — through code, data, and audio.</p>
+  </header>
+
+  <div class="proj-group">
+    <p class="section-label">Web &amp; data</p>
+    <a href="https://datacenterpolicymap.vercel.app/ " target="_blank" class="proj-item" style="animation-delay:0.05s">
+      <div>
+        <p class="proj-tag">Interactive map</p>
+        <p class="proj-name">US Data Center Legislation Map (Feb 2026)</p>
+        <p class="proj-desc">A geographic visualization of data center infrastructure and emerging policy across the United States — mapping the physical layer of the internet and the compute landscape underlying AI and cloud services.</p>
+      </div>
+      <span class="proj-arrow">↗</span>
+    </a>
+    <a href="https://fiberwardrobe.vercel.app/" target="_blank" class="proj-item" style="animation-delay:0.1s">
+      <div>
+        <p class="proj-tag">Tool</p>
+        <p class="proj-name">Wardrobe Calculator (May 2025)</p>
+        <p class="proj-desc">A web tool for calculating the true cost-per-wear of clothing items. A companion to the written piece about textile sovereignty and conscious consumption.</p>
+      </div>
+      <span class="proj-arrow">↗</span>
+    </a>
+  </div>
+
+  <div class="proj-group">
+    <p class="section-label">Radio &amp; audio</p>
+    <div class="radio-item" style="animation-delay:0.15s">
+      <p class="proj-tag">KUOW · NPR Seattle</p>
+      <p class="proj-name" style="font-family:var(--serif);font-size:1.2rem;font-style:italic;font-weight:300;">KUOW Radio Piece</p>
+      <p class="proj-desc">A produced piece for KUOW, Seattle's NPR station — available to listen online. Also distributed on PRX.</p>
+      <a href="https://www.kuow.org/stories/how-terrible-teacher-inspired-boy-who-became-wonderful-mr-little/" target="_blank" class="radio-link">Listen online ↗</a>
+    </div>
+    <div class="radio-item" style="animation-delay:0.2s">
+      <p class="proj-tag">Hollow Earth Radio</p>
+      <p class="proj-name" style="font-family:var(--serif);font-size:1.2rem;font-style:italic;font-weight:300;">Rainier Scholars Frequency Show</p>
+      <p class="proj-desc">Radio show with Hollow Earth Radio, Seattle's independent community station.</p>
+      <a href="https://www.mixcloud.com/genres/rainier-scholars/" target="_blank" class="radio-link">Hollow Earth Radio ↗</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <span class="fname">Feven Mekonenn</span>
+  <div class="footer-links">
+    <a href="mailto:fevenmekonenn@gmail.com">Email</a>
+    <a href="https://substack.com/@fevenm" target="https://substack.com/@fevenm">Substack</a>
+    <a href="https://x.com/notfeven" target="_blank">Twitter</a>
+    <a href="https://www.linkedin.com/in/fevenm/" target="_blank">Linkedin</a>
+  </div>
+</footer>
+
+</body>
+</html>
